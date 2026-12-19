@@ -797,6 +797,177 @@ p {
 }
 
 /* ----------------------------------------------------------------
+   Printed-style menu (event pages, e.g. /halal-fest-2026-menu/)
+   Mirrors the PDF menu: centered logo, serif section headings,
+   spaced small-caps item names, a thin leader line, serif prices.
+----------------------------------------------------------------- */
+.pmenu {
+  width: 100%;
+  max-width: 720px;
+  margin-top: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  animation: fadeIn 1s ease;
+}
+
+.pmenu__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding-bottom: var(--space-sm);
+}
+
+.pmenu__logo {
+  width: clamp(120px, 24vw, 150px);
+}
+
+.pmenu__logo::before {
+  background-position: center;
+}
+
+.pmenu__eyebrow {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--text-secondary);
+}
+
+.pmenu__event {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.pmenu-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.pmenu-heading {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(30px, 5vw, 38px);
+  line-height: 1.1;
+  text-transform: lowercase;
+  color: var(--sweet-name);
+}
+
+/* A heading that carries its own price (tiramisu, refreshers). */
+.pmenu-headrow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.pmenu-headrow .pmenu-row__leader {
+  transform: translateY(-0.2em);
+}
+
+.pmenu-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.pmenu-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.pmenu-row__name {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.pmenu-row__tag {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-left: var(--space-2xs);
+}
+
+.pmenu-row__leader {
+  flex: 1 1 auto;
+  min-width: var(--space-md);
+  height: 1px;
+  background: var(--border);
+  transform: translateY(-0.25em);
+}
+
+.pmenu-price {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3.6vw, 26px);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.pmenu-price__sym {
+  font-size: 0.8em;
+  margin-right: 1px;
+}
+
+.pmenu-price__size {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-left: 2px;
+  color: var(--text-secondary);
+}
+
+.pmenu-sizes {
+  display: flex;
+  gap: var(--space-md);
+  align-items: baseline;
+}
+
+.pmenu-drinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-md) var(--space-xl);
+  margin-top: var(--space-2xs);
+}
+
+.pmenu-drink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.pmenu-drink dt {
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.pmenu-drink dd {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+  .pmenu { margin-top: var(--space-md); gap: var(--space-lg); }
+  .pmenu-row__name,
+  .pmenu-drink dt { letter-spacing: 1.5px; }
+  .pmenu-sizes { gap: var(--space-sm); }
+}
+
+/* ----------------------------------------------------------------
    Responsive — lap: collapse the home two-column layouts
 ----------------------------------------------------------------- */
 @media (max-width: 860px) {
